@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-limewash: #f6f2ea;
+    --color-plaster: #ede6d8;
+    --color-chalk: #fcfbf7;
+    --color-espresso: #1e1713;
+    --color-crema: #5c4638;
+    --color-terracotta: #c65a32;
+    --color-cobalt: #1d4278;
+    --color-botanical: #2e4a36;
+    --color-brass: #c99a52;
+  }
+
+  html {
+    background-color: var(--color-limewash);
+    color: var(--color-espresso);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #efe9dc;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #a59485;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5c4638;
+  }
+}
+
+@layer utilities {
+  /* Subtle architectural terrazzo speck texture inspired by FD-368's actual floor */
+  .bg-terrazzo-subtle {
+    background-color: #f6f2ea;
+    background-image:
+      radial-gradient(rgba(198, 90, 50, 0.08) 1px, transparent 1px),
+      radial-gradient(rgba(29, 66, 120, 0.07) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(30, 23, 19, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px, 74px 74px, 42px 42px;
+    background-position: 0 0, 18px 26px, 32px 12px;
+  }
+
+  /* Signature hairline geometric diamond mosaic inspired by the villa's parapet & menu spine */
+  .mosaic-rule {
+    height: 6px;
+    width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='6' viewBox='0 0 36 6'%3E%3Cpolygon points='3,0 6,3 3,6 0,3' fill='%231D4278'/%3E%3Cpolygon points='12,0 15,3 12,6 9,3' fill='%23C65A32'/%3E%3Cpolygon points='21,0 24,3 21,6 18,3' fill='%23C99A52'/%3E%3Cpolygon points='30,0 33,3 30,6 27,3' fill='%232E4A36'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    opacity: 0.72;
+  }
+
+  .mosaic-rule-subtle {
+    height: 4px;
+    width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='4' viewBox='0 0 40 4'%3E%3Cpolygon points='2,0 4,2 2,4 0,2' fill='%231D4278' fill-opacity='0.55'/%3E%3Cpolygon points='12,0 14,2 12,4 10,2' fill='%23C65A32' fill-opacity='0.55'/%3E%3Cpolygon points='22,0 24,2 22,4 20,2' fill='%23C99A52' fill-opacity='0.55'/%3E%3Cpolygon points='32,0 34,2 32,4 30,2' fill='%232E4A36' fill-opacity='0.45'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+
+  /* Subtle warm triangular espresso-bar tile edge inspired by the actual counter */
+  .counter-tile-edge {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpolygon points='0,12 12,0 24,12' fill='%23C65A32' fill-opacity='0.88'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 24px 12px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Reduced-motion respectful defaults */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.status-dot-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Accessible focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1d4278;
+  outline-offset: 3px;
+}
+
+.dark-section a:focus-visible,
+.dark-section button:focus-visible {
+  outline-color: #c99a52;
+}
